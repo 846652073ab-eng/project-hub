@@ -128,12 +128,6 @@ report: D:\work\projects\project-hub\promptkit\runs\shell-1\REPORT.md
 
 ---
 
-## § 4 来源
-
-嘉兴大学
-
----
-
-## § 5 卸载
+## § 4 卸载
 
 删掉 `D:\work\projects\project-hub\promptkit` 即干净；装过钩子再还原 `cordis.patch.yml` 备份。

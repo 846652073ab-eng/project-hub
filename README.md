@@ -46,3 +46,9 @@
 ## 提交纪律
 
 远端是 GitHub 私有库 `846652073ab-eng/project-hub`，`main` 跟踪 `origin/main`。改动前备份，可粘贴回滚写进 D:/work/logs/progress/ 对应任务回执。
+
+---
+
+## 来源
+
+嘉兴大学
