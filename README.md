@@ -41,7 +41,7 @@
 1. **零交叉依赖**：hub/ 下不 import promptkit/ 任何模块，promptkit/ 不读 hub/ 任何文件。
 2. **各自入口**：promptkit 有 package.json（含 scripts）；hub/ 是文档与脚本集合，无 node 工程定义。
 3. **各自回滚**：任一项目删目录即卸载，不影响另一个。
-4. **仓库级只放三个文件**：README.md、.gitignore、AGENTS.md（工作区规则，位置被注入机制固定，不能下移）。
+4. **仓库级文件**：README.md、INSTALL.md、LAUNCH.md、.gitignore、AGENTS.md（工作区规则，位置被注入机制固定，不能下移）。
 
 ## 提交纪律
 
