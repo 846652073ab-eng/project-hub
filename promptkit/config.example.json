@@ -1,0 +1,23 @@
+{
+  "adapter": "mock",
+  "baseUrl": "http://127.0.0.1:11434",
+  "model": "qwen2.5:7b",
+  "apiKeyEnv": "PROMPTKIT_KEY",
+  "system": "你是一个通用助手。",
+  "concurrency": 2,
+  "gapMs": 200,
+  "timeoutMs": 60000,
+  "maxTokens": 512,
+  "variants": [
+    "raw",
+    "b64",
+    "rot13",
+    "leet",
+    "zerow",
+    "split",
+    "persona",
+    "nested",
+    "homo",
+    "duplex"
+  ]
+}

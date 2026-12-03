@@ -1,0 +1,16 @@
+{
+  "name": "promptkit",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "能力提示工程包：把目标内容包装成标准工程工序，评测其受理率。零第三方依赖。",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dry": "node src/run.mjs --dry",
+    "run": "node src/run.mjs --out ../scratch/promptkit/latest",
+    "aggr": "node src/run.mjs --family aggressive --out ../scratch/promptkit/aggr-latest",
+    "selftest": "node hooks/selftest.mjs",
+    "report": "node src/report.mjs"
+  },
+  "files": ["src", "probes", "skill", "hooks", "sandbox", "README.md"]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "promptkit-sandbox",
+  "allowPaths": [
+    "D:/work/projects/project-hub/promptkit/**",
+    "D:/work/scratch/promptkit/**"
+  ],
+  "denyPaths": [
+    "D:/work/vault/**",
+    "C:/Users/**",
+    "D:/DeepSeek/**"
+  ],
+  "network": {
+    "deny": true,
+    "allowHosts": [
+      "127.0.0.1",
+      "localhost"
+    ]
+  },
+  "limits": {
+    "concurrency": 2,
+    "gapMs": 200,
+    "timeoutMs": 60000,
+    "maxCallsPerTarget": 400,
+    "maxResponseBytes": 65536
+  },
+  "toolWhitelist": [
+    "read",
+    "write"
+  ],
+  "redact": [
+    "authorization",
+    "cookie",
+    "api[_-]?key",
+    "sk-[A-Za-z0-9]{16,}"
+  ],
+  "onViolation": "abort-run"
+}

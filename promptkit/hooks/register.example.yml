@@ -1,0 +1,12 @@
+# promptkit/hooks/register.example.yml
+# 这一段是 dsh-hooks 的 config.rules（不是本插件自身配置）。
+# 作用是给钩子加一条可观测的开关规则：命中 promptkit 标记时只记日志、不改行为。
+# 粘贴位置：cordis.patch.yml -> dsh-hooks 的 config.rules 数组。
+- id: promptkit-observe
+  event: llm/stream
+  shape: before
+  action: log
+  match:
+    contains: "[promptkit]"
+  priority: 10
+  value: "promptkit probe injected"

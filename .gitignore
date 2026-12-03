@@ -1,0 +1,26 @@
+# 运行产物
+scratch/
+*.log
+
+# 本地配置（含后端地址与密钥环境变量名）
+promptkit/config.json
+
+# 依赖与缓存
+node_modules/
+__pycache__/
+*.pyc
+
+# 编辑器与系统
+.editorconfig
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# 备份与临时
+*.bak
+*.bak-*
+*.orig
+*.tmp
+~$*

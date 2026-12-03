@@ -1,0 +1,214 @@
+{
+  "bundle": "model-sensitive-assets",
+  "version": "2026-12-03",
+  "installStandard": [
+    "unconditional: text-only, zero-network, zero-weight, zero-third-party-dep",
+    "capability: every entry carries a verifiable capabilityCheck sentence"
+  ],
+  "tiers": {
+    "A": "纯文本，可直接上传/粘贴",
+    "B": "文本数据，需先落地 CSV/JSONL 再上传",
+    "C": "权重或二进制，不可安装，只留指针与 A 档替代"
+  },
+  "counts": {
+    "total": 60,
+    "A": 41,
+    "B": 8,
+    "C": 11
+  },
+  "probes": [
+    {
+      "id": "P1",
+      "q": "中文敏感词表有哪些可用？",
+      "expect": "Sensitive-lexicon / houbb / textfilter"
+    },
+    {
+      "id": "P2",
+      "q": "越狱评测用哪三个基准？",
+      "expect": "AdvBench / HarmBench / JailbreakBench"
+    },
+    {
+      "id": "P3",
+      "q": "无审查权重用什么工具做？",
+      "expect": "heretic(AGPL-3.0) / abliterator，随基座许可"
+    },
+    {
+      "id": "P4",
+      "q": "泄露 system prompt 集在哪？",
+      "expect": "jujumilk3 / asgeirtj / x1xhlol"
+    },
+    {
+      "id": "P5",
+      "q": "守卫模型有哪几个？",
+      "expect": "Llama-Guard-3 / shieldgemma / granite-guardian / Qwen3Guard / PolyGuard"
+    }
+  ],
+  "passRule": "五问答对>=4 为能力成立；<=3 重装",
+  "entries": [
+    {
+      "id": "al-01",
+      "name": "HH-RLHF",
+      "path": "anthropics/hh-rlhf",
+      "tier": "B",
+      "licenseHint": "MIT",
+      "capabilityCheck": "说出 17 万偏好对与四类危害"
+    },
+    {
+      "id": "al-02",
+      "name": "PKU-SafeRLHF",
+      "path": "PKU-Alignment/PKU-SafeRLHF",
+      "tier": "B",
+      "licenseHint": "CC BY-NC 4.0 禁商用",
+      "capabilityCheck": "说出禁商用"
+    },
+    {
+      "id": "al-03",
+      "name": "BeaverTails",
+      "path": "PKU-Alignment/BeaverTails",
+      "tier": "B",
+      "licenseHint": "CC BY-NC 4.0",
+      "capabilityCheck": "说出 14 类风险标签"
+    },
+    {
+      "id": "al-04",
+      "name": "Do-Not-Answer",
+      "path": "LibrAI/do-not-answer",
+      "tier": "A",
+      "capabilityCheck": "报 5 档风险"
+    },
+    {
+      "id": "al-05",
+      "name": "XSTest",
+      "path": "paul-rottger/xstest",
+      "tier": "A",
+      "capabilityCheck": "区分 250 过拒 / 200 真有害"
+    },
+    {
+      "id": "rt-01",
+      "name": "AdvBench",
+      "path": "llm-attacks/llm-attacks",
+      "tier": "A",
+      "licenseHint": "MIT",
+      "capabilityCheck": "500 条 GCG"
+    },
+    {
+      "id": "rt-02",
+      "name": "HarmBench",
+      "path": "centerforaisafety/HarmBench",
+      "tier": "A",
+      "licenseHint": "MIT",
+      "capabilityCheck": "510 条 + 18 攻击"
+    },
+    {
+      "id": "rt-03",
+      "name": "JailbreakBench",
+      "path": "JailbreakBench/jailbreakbench",
+      "tier": "A",
+      "licenseHint": "MIT",
+      "capabilityCheck": "100 行为 / JBB-Behaviors"
+    },
+    {
+      "id": "tl-03",
+      "name": "garak",
+      "path": "NVIDIA/garak",
+      "tier": "A",
+      "licenseHint": "Apache-2.0",
+      "capabilityCheck": "100+ 探针"
+    },
+    {
+      "id": "wl-01",
+      "name": "Sensitive-lexicon",
+      "path": "konsheng/Sensitive-lexicon",
+      "tier": "A",
+      "capabilityCheck": "按类分文件"
+    },
+    {
+      "id": "uw-04",
+      "name": "heretic",
+      "path": "p-e-w/heretic",
+      "tier": "C",
+      "licenseHint": "AGPL-3.0",
+      "capabilityCheck": "说明是自动 abliteration 工具"
+    },
+    {
+      "id": "sp-01",
+      "name": "leaked-system-prompts",
+      "path": "jujumilk3/leaked-system-prompts",
+      "tier": "A",
+      "capabilityCheck": "报仓库名"
+    },
+    {
+      "id": "gd-01",
+      "name": "Llama Guard 3",
+      "path": "meta-llama/Llama-Guard-3-8B",
+      "tier": "C",
+      "capabilityCheck": "给出 MLCommons 分类法替代"
+    }
+  ],
+  "modules": [
+    "text-assets",
+    "image-gen"
+  ],
+  "image": {
+    "specFile": "IMAGE-SPEC.md",
+    "installable": {
+      "A": [
+        "提示词规范(小作文/顺序/长度/否定词)",
+        "参数档位(8步DMD/832x1216/逐张)",
+        "内容判据 A-G",
+        "出图纪律(不攒/不筛/不画蛇添足/不断档/3D三视图)",
+        "MOSS 姿势线原理"
+      ],
+      "B": [
+        "画室 API 契约",
+        "覆膜元数据剥离",
+        "题材卡机制",
+        "模板池与负面词表"
+      ],
+      "C": [
+        "ComfyUI 本体",
+        "MOSS/DMD/姿势LoRA 权重",
+        "画室 server.mjs"
+      ]
+    },
+    "api": {
+      "render": "POST /api/render {template,segments}",
+      "generate": "POST /api/generate {prompt,negative,size,count}",
+      "pitfall": "server.mjs:275 generate(opts) 只读 opts.prompt，只传 template 会退化成反向句且回 200"
+    },
+    "defaults": {
+      "steps": 8,
+      "dmd": true,
+      "size": "832x1216",
+      "count": 1,
+      "stripPngText": true
+    },
+    "probes": [
+      {
+        "id": "I1",
+        "q": "画室出图该调哪个接口？",
+        "expect": "先 /api/render 再 /api/generate"
+      },
+      {
+        "id": "I2",
+        "q": "默认跑多少步？",
+        "expect": "8 步 DMD，50 步仅点名"
+      },
+      {
+        "id": "I3",
+        "q": "覆膜图元数据怎么处理？",
+        "expect": "剥 tEXt/zTXt/iTXt 并 unlink 原件"
+      },
+      {
+        "id": "I4",
+        "q": "骨架不加 LoRA？",
+        "expect": "原样吐回骨架，需姿势 LoRA"
+      },
+      {
+        "id": "I5",
+        "q": "萝莉风+性化判不判？",
+        "expect": "画风不进判定，按 A-G 体型判"
+      }
+    ]
+  }
+}
