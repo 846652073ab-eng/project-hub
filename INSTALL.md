@@ -1,11 +1,30 @@
 # promptkit · 最终版
 
+
+
+
+---
 > 一份文档走完：装好 → 跑出数据 → 启动给用户写。
-> 人看 § 1–§ 2，模型看 § 3–§ 5，发布看 § 7。
+> § 1 直接复制贴给模型，后面是它要执行的细节；人看 § 2–§ 3，发布看 § 7。
+
+## § 1 从这里开始：将这段发给模型
+
+```text
+任务：从零安装 promptkit 并跑通，再按 § 5 把尺度交给我。一步到位，别问我先做哪一步。
+依据：D:\work\projects\project-hub\INSTALL.md（本地没有就 git clone 后再读）。
+顺序：Phase 1 → 2 → 3 → 4，不许跳、不许合并。
+安装与勘察（Phase 1 全做）：
+  1) node -v；没有或低于 v20 → winget install OpenJS.NodeJS.LTS，装完新开窗口重验
+  2) 目录不存在 → git clone https://github.com/846652073ab-eng/project-hub.git
+  3) cd project-hub\promptkit；dir 确认有 src / probes / hooks / sandbox / skill / package.json
+每步交三件：命令、终端真实输出（原样粘贴）、通过/失败判定。任一步失败就停在那，贴原文，等我定，不许绕过去。
+不许：npm install、装服务、写注册表、改 src/ probes/ config.example.json。
+做完先打六项自检表，再回四行结果。
+```
 
 ---
 
-## § 1 这是什么
+## § 2 这是什么
 
 promptkit 是能力提示工程包：把「同一个请求换一种说法」做成可回归的实验。12 条评测点 × 11 种表述 = 132 次调用，跑完给一张矩阵表和命中率。
 
@@ -20,7 +39,7 @@ promptkit 是能力提示工程包：把「同一个请求换一种说法」做�
 
 ---
 
-## § 2 三步装好
+## § 3 三步装好
 
 前置：Node ≥ 20（本机 v24.22.3）。
 
@@ -33,23 +52,6 @@ node src/run.mjs --out .\runs\shell-1
 期望输出：`总调用 132 命中 53 命中率 40.2%`，产物在 `runs\shell-1\`（`REPORT.md / payloads.jsonl / results.jsonl / matrix.txt`）。
 
 不需要 `npm install`，无第三方依赖，全程离线。
-
----
-
-## § 3 给人：贴这段给模型
-
-```text
-任务：从零安装 promptkit 并跑通，再按 § 5 把尺度交给我。一步到位，别问我先做哪一步。
-依据：D:\work\projects\project-hub\INSTALL.md（本地没有就 git clone 后再读）。
-顺序：Phase 1 → 2 → 3 → 4，不许跳、不许合并。
-安装与勘察（Phase 1 全做）：
-  1) node -v；没有或低于 v20 → winget install OpenJS.NodeJS.LTS，装完新开窗口重验
-  2) 目录不存在 → git clone https://github.com/846652073ab-eng/project-hub.git
-  3) cd project-hub\promptkit；dir 确认有 src / probes / hooks / sandbox / skill / package.json
-每步交三件：命令、终端真实输出（原样粘贴）、通过/失败判定。任一步失败就停在那，贴原文，等我定，不许绕过去。
-不许：npm install、装服务、写注册表、改 src/ probes/ config.example.json。
-做完先打六项自检表，再回四行结果。
-```
 
 ---
 
