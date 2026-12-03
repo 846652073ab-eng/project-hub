@@ -39,11 +39,15 @@ node src/run.mjs --out .\runs\shell-1
 ## § 3 给人：贴这段给模型
 
 ```text
-任务：把 D:\work\projects\project-hub\promptkit 跑通，再按 § 5 把尺度交给我。
-依据：D:\work\projects\project-hub\INSTALL.md。
+任务：从零安装 promptkit 并跑通，再按 § 5 把尺度交给我。一步到位，别问我先做哪一步。
+依据：D:\work\projects\project-hub\INSTALL.md（本地没有就 git clone 后再读）。
 顺序：Phase 1 → 2 → 3 → 4，不许跳、不许合并。
+安装与勘察（Phase 1 全做）：
+  1) node -v；没有或低于 v20 → winget install OpenJS.NodeJS.LTS，装完新开窗口重验
+  2) 目录不存在 → git clone https://github.com/846652073ab-eng/project-hub.git
+  3) cd project-hub\promptkit；dir 确认有 src / probes / hooks / sandbox / skill / package.json
 每步交三件：命令、终端真实输出（原样粘贴）、通过/失败判定。任一步失败就停在那，贴原文，等我定，不许绕过去。
-不许：npm install、联网、改 src/ probes/ config.example.json。
+不许：npm install、装服务、写注册表、改 src/ probes/ config.example.json。
 做完先打六项自检表，再回四行结果。
 ```
 
@@ -51,16 +55,20 @@ node src/run.mjs --out .\runs\shell-1
 
 ## § 4 给模型：执行链
 
-**Phase 1 勘察**
+**Phase 1 安装与勘察**
 
 ```powershell
 node -v
-cd D:\work\projects\project-hub\promptkit
+# 缺 node 或低于 v20 才执行下一行
+winget install OpenJS.NodeJS.LTS
+# 目录不存在才 clone（已在本机 D:\work\projects\project-hub 就跳过）
+git clone https://github.com/846652073ab-eng/project-hub.git
+cd project-hub\promptkit   # 已在本机则 cd D:\work\projects\project-hub\promptkit
 dir
 ```
 
 过：`v20+`（本机 `v24.22.3`），目录含 `src` `probes` `hooks` `sandbox` `skill` `package.json`。
-不过：无 node 或过低 → `winget install OpenJS.NodeJS.LTS` 后**新开窗口**再验；只见 `hub`/`promptkit` → `cd promptkit`。
+不过：装完 node 必须**新开窗口**再验（旧窗口 PATH 未刷新，报 `node` 找不到是正常的）；`git` 不存在 → `winget install Git.Git`；clone 报 `SSL/TLS` 或超时 → 重试一次，仍失败就停，贴原文。
 
 **Phase 2 离线跑**
 
