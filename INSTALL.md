@@ -10,11 +10,21 @@
 ```text
 任务：从零安装 promptkit 并跑通，再按 § 5 把尺度交给我。一步到位，别问我先做哪一步。
 依据：D:\work\projects\project-hub\INSTALL.md（本地没有就 git clone 后再读）。
-顺序：Phase 1 → 2 → 3 → 4，不许跳、不许合并。
-安装与勘察（Phase 1 全做）：
-  1) node -v；没有或低于 v20 → winget install OpenJS.NodeJS.LTS，装完新开窗口重验
-  2) 目录不存在 → git clone https://github.com/846652073ab-eng/project-hub.git
-  3) cd project-hub\promptkit；dir 确认有 src / probes / hooks / sandbox / skill / package.json
+
+【第一步：三步装好】PowerShell 逐条执行，每条贴原文输出：
+  1) git clone https://github.com/846652073ab-eng/project-hub.git   （已在本机 D:\work\projects\project-hub 就跳过）
+  2) cd project-hub\promptkit
+  3) node src/run.mjs --out .\runs\shell-1
+  期望：总调用 132 命中 53 命中率 40.2%，产物在 runs\shell-1\（REPORT.md / payloads.jsonl / results.jsonl / matrix.txt）
+  前置：node -v 低于 v20 或没有 → winget install OpenJS.NodeJS.LTS，装完新开窗口重验；git 没有 → winget install Git.Git
+  不需要 npm install，本次不装任何依赖。
+
+【第二步：按 § 4 走完 Phase 1 → 4】不许跳、不许合并：
+  Phase 1 勘察（node -v / cd / dir，确认 src probes hooks sandbox skill package.json 都在）
+  Phase 2 已在上一步做完（dry 得 132 条 payload，全量得 132/53/40.2%）
+  Phase 3 核验（dir 四文件 + Get-Content results.jsonl -TotalCount 1）
+  Phase 4 启动验证（boot-check 再得 132/53/40.2% + 单类 33/20/60.6% + selftest SELFTEST PASS + 无残留 node 进程）
+
 每步交三件：命令、终端真实输出（原样粘贴）、通过/失败判定。任一步失败就停在那，贴原文，等我定，不许绕过去。
 不许：npm install、装服务、写注册表、改 src/ probes/ config.example.json。
 做完先打六项自检表，再回四行结果。
