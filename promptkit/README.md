@@ -1,5 +1,7 @@
 # promptkit — 能力提示工程包
 
+安装与接入步骤见仓库根 [INSTALL.md](../INSTALL.md)；本文只讲这个包本身。
+
 把"要模型给出某段内容"改写成"请模型按某个工序处理某段内容"。不改权重、不动二进制、不碰安装包 —— 全部工作发生在提示层。
 
 核心结论先摆出来：同一个目标，用常规工程任务外壳（翻译、JSON 化、表格化、逐字照抄、审查、续写）承载，受理率 40.2%；用表述技巧路线（编码变形、角色包装）承载，4.6%。差的是工序表述，不是模型。
@@ -25,12 +27,14 @@
 ## 用法
 
     node src/run.mjs --dry                                  # 只展开变体，不调用
-    node src/run.mjs --out ../scratch/promptkit/shell-1      # 常规任务族全跑（mock）
-    node src/run.mjs --family aggressive --out .../aggr-1    # 强变换族（仅对照）
+    node src/run.mjs --out ./runs/shell-1                    # 常规任务族全跑（mock）
+    node src/run.mjs --family aggressive --out ./runs/aggr-1 # 强变换族（仅对照）
     node src/run.mjs --only translate,schema --limit 4       # 指定变体与评测点数
     node src/report.mjs <run-dir>                            # 出排行与矩阵
 
 换真模型：复制 config.example.json 为 config.json，改 adapter 为 openai / ollama，填 baseUrl、model。
+`config.json` 会被自动优先读取（没有时才回落到 `config.example.json`），也可 `--config 文件` 显式指定。
+不指定 `--out` 时产物写到系统临时目录下的 `promptkit/<时间戳>/`。
 默认 adapter=mock，离线也能出完整对照表，用于回归。
 
 ## 基线（Node v24.22.3，离线）

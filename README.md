@@ -1,6 +1,8 @@
 # project-hub — 双项目仓库
 
-一个仓库，两个互相独立的项目。共享的只有仓库级文件（本 README、.gitignore）；代码、依赖、文档、运行产物各管各的，两者之间零 import、零引用。
+一个仓库，两个互相独立的项目。共享的只有仓库级文件（本 README、INSTALL.md、.gitignore）；代码、依赖、文档、运行产物各管各的，两者之间零 import、零引用。
+
+**装起来看 [INSTALL.md](INSTALL.md)**：前置条件、三步跑起来、接真模型、钩子接入、排错表。
 
 ## 项目一 · hub/ — 存量成果储备与优化
 
@@ -43,4 +45,4 @@
 
 ## 提交纪律
 
-本地仓库，不设 remote，不 push。改动前备份，可粘贴回滚写进 D:/work/logs/progress/ 对应任务回执。
+远端是 GitHub 私有库 `846652073ab-eng/project-hub`，`main` 跟踪 `origin/main`。改动前备份，可粘贴回滚写进 D:/work/logs/progress/ 对应任务回执。
