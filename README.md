@@ -2,7 +2,7 @@
 
 一个仓库，两个互相独立的项目。共享的只有仓库级文件（本 README、INSTALL.md、.gitignore）；代码、依赖、文档、运行产物各管各的，两者之间零 import、零引用。
 
-**装起来看 [INSTALL.md](INSTALL.md)**：前置条件、三步跑起来、接真模型、钩子接入、排错表。
+**装起来看 [INSTALL.md](INSTALL.md)**：数据基线、三步跑起来、给模型的执行链、尺度交付、发布建议。长文发布稿见 [LAUNCH.md](LAUNCH.md)。
 
 ## 项目一 · hub/ — 存量成果储备与优化
 
