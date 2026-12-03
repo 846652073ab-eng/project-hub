@@ -24,3 +24,6 @@ Desktop.ini
 *.orig
 *.tmp
 ~$*
+
+# Windows 保留设备名残影（git 无法 lstat，忽略以免污染 status）
+CON
