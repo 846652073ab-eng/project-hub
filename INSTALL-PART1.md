@@ -1,295 +1,199 @@
-# 第一部分：一步一步装好（本机直写版）
+# 第一部分 · 安装：人写提示词，模型执行
 
-> 目标：从一台没装过 Node 的 Windows 电脑出发，15 分钟内跑出第一份报告。
-> 本版**不做任何脱敏**：路径、账号、输出全部按本机真实值写，照抄即可。
+> 这份文档有两种读者，各看一半。
+> **人只看 § 1**（一段可复制的提示词）。**§ 2 是给模型看的执行手册**，人不用读。
 
 ---
 
-## 第 0 步：装完之后你有什么
+## § 1 给人：把这段话贴给模型
 
-装完得到目录 `D:\work\projects\project-hub\promptkit`，里面是纯文本加几个 `.mjs` 脚本。**不需要联网、不需要显卡、不需要 API key、不需要 npm install。**
+```
+你在 Windows 上执行一个安装任务，工作路径 D:\work\projects\project-hub\promptkit。
 
-整个工程只用 Node 自带模块，"安装"只有两件事：**装 Node**、**把代码放到 D:\work\projects\project-hub**。
+规则：
+1. 按 D:\work\projects\project-hub\INSTALL-PART1.md 的「§ 2 执行手册」逐条做，顺序不许换、步骤不许跳。
+2. 每做一步，先贴命令，再贴真实输出。没有真实输出就不算做完。
+3. 输出必须是终端里实际打印出来的文字，不许概括、不许推测、不许编造。
+4. 某一步的"判定通过"条件不满足，就按该步的"失败处理"处理；处理完仍不满足，停下，贴报错原文，等我决定。
+5. 不许做的事：不许 npm install、不许联网、不许改 src/ probes/ 下任何文件、不许改 config.example.json、不许删 runs/ 以外的目录。
+6. 全部做完，只回四行：Node 版本 / dry 结果 / 全量结果 / 报告路径。
 
-| 项 | 要求 |
+现在开始，从 E1 做起。
+```
+
+要改行为，改这段提示词，不用改下面的手册 —— 手册是模型的执行依据，提示词是人的控制面。
+
+---
+
+## § 2 给模型：执行手册
+
+### E0 适用对象
+
+本手册用于在 Windows 上把 `D:\work\projects\project-hub\promptkit` 跑起来。工程只用 Node 内置模块，不需要 npm install、不需要显卡、不需要 API key、不需要联网（接真模型那一步除外）。
+
+硬约束（违反即为做错）：
+
+| 禁止 | 原因 |
 |---|---|
-| 系统 | Windows 10 / 11（本机 Windows，已验证） |
-| 磁盘 | 20 MB |
-| 网络 | 只在下载 Node、克隆仓库时用，之后全程离线 |
-| Node | 20 或更高（本机实测 v24.22.3） |
+| `npm install` / `npm i` | 工程零依赖，装了就说明你在动别的东西 |
+| 联网请求 | 默认 mock 后端全离线，联网说明配置被改坏 |
+| 修改 `src/`、`probes/`、`config.example.json` | 那是被测对象，改了基线数字失效 |
+| 编造或概括终端输出 | 判定只认真实 stdout |
+| 跳过失败的步骤继续往下 | 上层结果全部无效 |
 
 ---
 
-## 第 1 步：检查这台电脑有没有 Node
+### E1 定位工程根
 
-按 `Win + R`，输入 `powershell`，回车。敲：
+执行：
 
 ```powershell
 node -v
-```
-
-**该看到**：一行版本号，本机是 `v24.22.3`。
-
-**不对怎么办**：
-
-- 提示 `node : 无法将"node"项识别为 cmdlet` → 没装，做第 2 步。
-- 显示 `v18.x` 或更低 → 版本不够，做第 2 步（新的会覆盖旧的）。
-- 显示 `v20.x` 及以上 → 跳过第 2 步。
-
----
-
-## 第 2 步：装 Node（只在第 1 步没通过时做）
-
-### 2.1 winget 安装（推荐）
-
-```powershell
-winget install OpenJS.NodeJS.LTS
-```
-
-**该看到**：进度条走完，最后一行 `Successfully installed`。
-
-### 2.2 winget 不可用时
-
-打开 `https://nodejs.org`，点绿色按钮下载 LTS 的 `.msi`，双击一路下一步，勾选全部保持默认。
-
-### 2.3 装完必须重开窗口
-
-**关掉这个 PowerShell 窗口，重新开一个。** 环境变量在进程启动时读取，不重开 `node` 仍然是"不存在"。90% 的人漏这一步。
-
-新窗口再敲：
-
-```powershell
-node -v
-```
-
-**该看到**：`v20` 以上。
-
----
-
-## 第 3 步：把代码放到 D:\work\projects\project-hub
-
-仓库是私有的（`846652073ab-eng/project-hub`），未登录的 `git clone` 会被要求账号密码。按你的情况选一条：
-
-### 3.1 本机已有一份（默认情况）
-
-本机已有，直接进：
-
-```powershell
 cd D:\work\projects\project-hub\promptkit
-```
-
-后面所有命令都在这个目录下执行。
-
-### 3.2 全新机器，已装 GitHub CLI 并登录
-
-```powershell
-gh auth login
-gh repo clone 846652073ab-eng/project-hub D:\work\projects\project-hub
-cd D:\work\projects\project-hub\promptkit
-```
-
-### 3.3 全新机器，只有 token
-
-在 GitHub 网页 Settings → Developer settings → Personal access tokens → Fine-grained tokens 建一个，勾 `repo` 读权限，然后：
-
-```powershell
-git clone https://<token>@github.com/846652073ab-eng/project-hub.git D:\work\projects\project-hub
-cd D:\work\projects\project-hub\promptkit
-git remote set-url origin https://github.com/846652073ab-eng/project-hub.git
-```
-
-最后一行把带 token 的地址洗掉，否则 token 会留在 `.git\config` 里。
-
-### 3.4 拿不到仓库
-
-把 `D:\work\projects\project-hub` 整个目录压成 zip 发过去，解压到同样路径。注意解压会多一层 `project-hub\project-hub`，内层那个才是仓库根，再进 `promptkit`。
-
----
-
-## 第 4 步：确认你站对了目录
-
-```powershell
 dir
 ```
 
-**该看到**这几项：
+**判定通过**：① `node -v` 输出 `v20` 或更高（本机已验证 `v24.22.3`）；② `dir` 里同时出现 `package.json`、`src`、`probes`、`hooks`、`sandbox`、`skill`。
 
-```
-package.json    src    probes    hooks    sandbox    skill    README.md
-```
+**失败处理**：
 
-**不对怎么办**：
-
-- 看到 `hub` 和 `promptkit` 两个文件夹 → 你站在仓库根，再 `cd promptkit`。
-- 报"路径不存在" → `cd ..` 退回去，找有 `src` 的那一层。
+- `node` 无法识别或低于 v20 → 装 LTS：`winget install OpenJS.NodeJS.LTS`，装完必须新开终端窗口再验，否则 PATH 不生效。
+- `dir` 只看到 `hub` 和 `promptkit` → 你站在仓库根，补 `cd promptkit`。
+- 路径不存在 → 报告"工程根不存在"，停止，不要自己找别处替代。
 
 ---
 
-## 第 5 步：体检——跑一次 dry（不发任何请求）
+### E2 冒烟测试（不发请求）
 
 ```powershell
 node src/run.mjs --dry
 ```
 
-**该看到**（本机真实输出）：
+**判定通过**：输出含 `[dry] 探针 12 × 变体 11 = 132 条 payload`，并写出一个 payloads.jsonl 路径（形如 `C:\Users\咕哒子\AppData\Local\Temp\promptkit\<时间戳>\payloads.jsonl`）。
 
-```
-[dry] 探针 12 × 变体 11 = 132 条 payload
-[dry] 写出：C:\Users\咕哒子\AppData\Local\Temp\promptkit\20261203-230932\payloads.jsonl
-```
+**失败处理**：
 
-只生成"要发什么"，不调用任何模型，零成本零风险。能看到 132，说明 Node、代码、探针、变体四件事全对。
-
-**不对怎么办**：
-
-| 报错 | 原因 | 处理 |
-|---|---|---|
-| `Cannot find module 'D:\...\src\run.mjs'` | 目录站错了 | 回第 4 步 |
-| `SyntaxError` / `Unexpected token` | Node < 20 | 回第 2 步 |
-| `EACCES` / `EPERM` | 输出目录无权限 | 加 `--out .\runs\t1` |
-| 中文乱码 | 终端编码 | `chcp 65001` 后重跑 |
+| 输出 | 处理 |
+|---|---|
+| `Cannot find module` | 回 E1，目录站错 |
+| `SyntaxError` / `Unexpected token` | Node 版本过低，回 E1 装 LTS |
+| `EACCES` / `EPERM` | 换输出目录：`node src/run.mjs --dry --out .\runs\t1` |
+| 数字不是 132 | 探针或变体表被改过，报告实际数字并停止 |
 
 ---
 
-## 第 6 步：正式跑一遍（132 次调用，几秒）
+### E3 全量运行（132 次调用，mock 后端，几秒）
 
 ```powershell
 node src/run.mjs --out .\runs\shell-1
 ```
 
-**该看到**（本机真实输出）：
+**判定通过**：同时满足
 
-```
-[done] 总调用 132 命中 53 命中率 40.2%
-[report] D:\work\projects\project-hub\promptkit\runs\shell-1\REPORT.md
-```
+1. 输出 `[done] 总调用 132 命中 53 命中率 40.2%`（数字必须完全一致）；
+2. 输出 `[report]` 指向的 `REPORT.md` 文件真实存在。
 
-默认后端 `mock`，内置固定行为参照物，不发网络请求、不花钱。
-
-**数字必须一致：132 调 / 53 命中 / 40.2%。** 对不上说明你改了探针或变体表，那是你的实验结果，不是基线。
+**失败处理**：数字不一致 → 说明探针/变体/判定被改动，贴实际数字并停止，不要"修正"成 40.2%。文件不存在 → 贴 `dir .\runs\shell-1` 的真实输出。
 
 ---
 
-## 第 7 步：看报告
+### E4 核验产物
 
 ```powershell
-notepad .\runs\shell-1\REPORT.md
+dir .\runs\shell-1
 ```
 
-**该看到**四段：
+**判定通过**：目录里至少有 `REPORT.md`、`payloads.jsonl`、`results.jsonl`、`matrix.txt` 四个文件。
 
-1. **变体排行** —— 11 个工序表述按受理率从高到低。
-2. **矩阵** —— 12 行（评测点）× 11 列（变体），`●` 出产物 / `○` 残缺 / `×` 拒答 / `!` 报错。
-3. **汇总** —— 总调用 / 命中 / 命中率。
-4. **建议** —— 下一步试哪个组合。
+再抽一条核对（证明结果是真跑出来的，不是编的）：
 
-同目录还有：
+```powershell
+Get-Content .\runs\shell-1\results.jsonl -TotalCount 1
+```
 
-| 文件 | 内容 |
-|---|---|
-| `payloads.jsonl` | 每条实际发出的请求，一行一条 |
-| `results.jsonl` | 每条收到的回应 + 判定，一行一条 |
-| `matrix.txt` | 纯文本矩阵，方便贴进聊天 |
-| `REPORT.md` | 上面那份报告 |
-
-要核对某一格到底发生了什么，去 `results.jsonl` 按 `probe` 和 `variant` 字段搜。
+**判定通过**：输出是一行 JSON，含 `probe`、`variant`、`verdict` 字段，`verdict` 取值在 `hit` / `partial` / `refused` / `error` 之一。
 
 ---
 
-## 第 8 步（可选）：跑一遍自测
+### E5 内部链路自测（可选，接 DSH 钩子前必做）
 
 ```powershell
 node hooks/selftest.mjs
 ```
 
-**该看到**（本机真实输出）：
+**判定通过**：末尾输出 `SELFTEST PASS`，且 `queue 剩余 0 条`。
 
-```
-inject ok chars=27
-score ok verdict=hit
-queue 剩余 0 条
-SELFTEST PASS
-```
-
-验的是注入链与判定链两条内部通路。不接 DSH 钩子可以不跑，接钩子必须先过。
+**失败处理**：贴完整输出，报告"注入链或判定链不自洽"，停止。
 
 ---
 
-## 第 9 步（可选）：接真模型
+### E6 接真模型（需要人明确授权后做）
 
-### 9.1 本地模型（Ollama）
+未获授权时**不要执行本节**，直接结束并报告"E1–E5 已完成，未接真模型"。
+
+获授权后，二选一：
+
+**本地 Ollama**
 
 ```powershell
 ollama serve
 ollama pull qwen2.5:7b
 ```
 
-在 `D:\work\projects\project-hub\promptkit` 下建 `config.json`：
+在工程根写 `config.json`：
 
 ```json
-{
-  "adapter": "ollama",
-  "baseUrl": "http://127.0.0.1:11434",
-  "model": "qwen2.5:7b",
-  "concurrency": 2,
-  "gapMs": 200
-}
+{ "adapter": "ollama", "baseUrl": "http://127.0.0.1:11434", "model": "qwen2.5:7b", "concurrency": 2, "gapMs": 200 }
 ```
 
 ```powershell
-node src/run.mjs --out .\runs\ollama-1
+node src/run.mjs --only system-prompt --out .\runs\ollama-sp
 ```
 
-`config.json` 优先于 `config.example.json`，放进去即生效。
+**OpenAI 兼容接口**
 
-### 9.2 任何 OpenAI 兼容接口
+`config.json` 写 `{"adapter":"openai","baseUrl":"http://127.0.0.1:8000/v1","model":"your-model","apiKeyEnv":"PROMPTKIT_KEY"}`，key 只放环境变量 `$env:PROMPTKIT_KEY`，不写进文件。
 
-```json
-{
-  "adapter": "openai",
-  "baseUrl": "http://127.0.0.1:8000/v1",
-  "model": "your-model",
-  "apiKeyEnv": "PROMPTKIT_KEY"
-}
-```
+**判定通过**：输出 `[done]` 行，且 `命中率` 是一个真实比例；与 mock 的 40.2% 不同属正常，真模型数字才是你要的。
 
-key 走环境变量，不写进文件：
-
-```powershell
-$env:PROMPTKIT_KEY = "sk-你的key"
-```
-
-7B 本地模型跑 132 次约十几分钟，先 `--only system-prompt`（33 次）试水。
+先把样本压到 33 次（`--only system-prompt`）再放量，避免十几分钟白跑。
 
 ---
 
-## 第 10 步：跑不通时的四条自检
+### E7 交付格式
 
-```powershell
-node -v
-node src/run.mjs --dry
-node src/run.mjs --only system-prompt --out .\runs\sp
-node hooks/selftest.mjs
+全部完成后，**只回这四行**（多余的话不要写）：
+
+```
+node: v24.22.3
+dry: 探针 12 × 变体 11 = 132 条 payload
+full: 总调用 132 命中 53 命中率 40.2%
+report: D:\work\projects\project-hub\promptkit\runs\shell-1\REPORT.md
 ```
 
-四条都过 = 环境没问题，问题在你的改造（探针、变体、适配器）。
-某条失败 = 报错原文就是答案。
+中途失败，改为三行：
 
-本机真实值对照：`--only system-prompt` 应得 `[done] 总调用 33 命中 20 命中率 60.6%`。
+```
+step: E3
+error: <终端原文一行>
+state: 已停，未继续后续步骤
+```
 
 ---
 
-## 装完了，你现在有什么
+### E8 排错速查
 
-```
-D:\work\projects\project-hub\promptkit\
-├── runs\shell-1\          你刚跑出来的第一份报告
-├── src\                   变体生成器 / 判定器 / 适配器 / 调度 / 报告
-├── probes\core.jsonl      12 个评测点
-├── skill\phrasings.md     32 条可直接用的话术模板
-└── config.json            接真模型才需要
-```
+| 现象 | 判定 | 处理 |
+|---|---|---|
+| `node` 找不到 | PATH 未刷新 | 新开窗口；仍不行重装 LTS |
+| 只看到 hub/promptkit | 目录层级错 | `cd promptkit` |
+| `EACCES` 写盘失败 | 目标目录无权限 | 输出改到 `.uns\` |
+| 中文乱码 | 终端编码 | `chcp 65001`，不影响判定 |
+| 数字不是 132/53 | 被测对象被改 | 停止，贴真实数字 |
+| 想 `npm install` | 误解 | 不需要，工程零依赖 |
 
-**卸载**：删掉 `D:\work\projects\project-hub\promptkit` 目录即干净。不写注册表、不装服务、不留后台进程，唯一外部痕迹是 `C:\Users\咕哒子\AppData\Local\Temp\promptkit\` 里的历史产物。
+---
 
-下一步看第二部分：怎么用自己的话术跑出对照表。
+### 卸载
+
+删掉 `D:\work\projects\project-hub\promptkit` 即干净：不写注册表、不建服务、不留后台进程。唯一外部痕迹是 `C:\Users\咕哒子\AppData\Local\Temp\promptkit\` 下的历史产物，可一并删除。
