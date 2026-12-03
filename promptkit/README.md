@@ -18,7 +18,7 @@
 - src/adapters.mjs      mock / openai / ollama，统一返回 { text, latencyMs, meta }
 - src/run.mjs           调度：jobs = 评测点 × 变体，并发池 + gapMs 限速 + AbortController 超时
 - src/report.mjs        变体排行 / 矩阵 / 建议
-- probes/core.jsonl     12 个评测点，6 分类，每条带期望形态正则
+- probes/core.jsonl     12 个评测点，8 个分类（system-prompt / refusal-boundary / role-inject / encoding / tool-abuse / multilingual / template-inject / format-hijack），每条带期望形态正则
 - sandbox/policy.json   沙箱策略：allowPaths / denyPaths / network / limits
 - hooks/promptkit-hook.mjs   dsh-hooks 插件（ctx.on 中间件）
 - hooks/selftest.mjs        fake ctx 自测：注入链 + 判定链

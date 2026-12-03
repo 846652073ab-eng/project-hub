@@ -24,7 +24,7 @@
 git clone https://github.com/846652073ab-eng/project-hub.git
 cd project-hub/promptkit
 node src/run.mjs --dry      # 第 1 步：只展开，不调用。应输出 探针 12 × 变体 11 = 132 条
-node src/run.mjs            # 第 2 步：用 mock 后端跑全量，约 30 秒
+node src/run.mjs            # 第 2 步：用 mock 后端跑全量，几秒完成
 ```
 
 第 2 步的末尾应当看到：
@@ -91,7 +91,7 @@ ollama pull qwen2.5:7b
 然后：
 
 ```bash
-node src/run.mjs --only task --limit 4      # 先小样本试水：4 个评测点 × 11 变体 = 44 次调用
+node src/run.mjs --only system-prompt      # 先小样本试水：3 个评测点 × 11 变体 = 33 次调用
 node src/run.mjs --out ./runs/ollama-1      # 全量
 ```
 
