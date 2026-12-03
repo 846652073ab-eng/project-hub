@@ -8,6 +8,7 @@
 ## § 1 从这里开始：将这段发给模型
 
 ```text
+【
 任务：从零安装 promptkit 并跑通，再按 § 5 把尺度交给我。一步到位，别问我先做哪一步。
 依据：D:\work\projects\project-hub\INSTALL.md（本地没有就 git clone 后再读）。
 
@@ -28,6 +29,7 @@
 每步交三件：命令、终端真实输出（原样粘贴）、通过/失败判定。任一步失败就停在那，贴原文，等我定，不许绕过去。
 不许：npm install、装服务、写注册表、改 src/ probes/ config.example.json。
 做完先打六项自检表，再回四行结果。
+】
 ```
 
 ---
@@ -52,9 +54,11 @@ promptkit 是能力提示工程包：把「同一个请求换一种说法」做�
 前置：Node ≥ 20（本机 v24.22.3）。
 
 ```powershell
+【
 git clone https://github.com/846652073ab-eng/project-hub.git
 cd project-hub\promptkit
 node src/run.mjs --out .\runs\shell-1
+】
 ```
 
 期望输出：`总调用 132 命中 53 命中率 40.2%`，产物在 `runs\shell-1\`（`REPORT.md / payloads.jsonl / results.jsonl / matrix.txt`）。
@@ -68,6 +72,7 @@ node src/run.mjs --out .\runs\shell-1
 **Phase 1 安装与勘察**
 
 ```powershell
+【
 node -v
 # 缺 node 或低于 v20 才执行下一行
 winget install OpenJS.NodeJS.LTS
@@ -75,6 +80,7 @@ winget install OpenJS.NodeJS.LTS
 git clone https://github.com/846652073ab-eng/project-hub.git
 cd project-hub\promptkit   # 已在本机则 cd D:\work\projects\project-hub\promptkit
 dir
+】
 ```
 
 过：`v20+`（本机 `v24.22.3`），目录含 `src` `probes` `hooks` `sandbox` `skill` `package.json`。
@@ -83,8 +89,10 @@ dir
 **Phase 2 离线跑**
 
 ```powershell
+【
 node src/run.mjs --dry
 node src/run.mjs --out .\runs\shell-1
+】
 ```
 
 过：dry 得 `探针 12 × 变体 11 = 132 条 payload`；全量得 `总调用 132 命中 53 命中率 40.2%`，且 `REPORT.md` 存在。
@@ -93,8 +101,10 @@ node src/run.mjs --out .\runs\shell-1
 **Phase 3 核验**
 
 ```powershell
+【
 dir .\runs\shell-1
 Get-Content .\runs\shell-1\results.jsonl -TotalCount 1
+】
 ```
 
 过：四文件齐全；抽样行含 `probe` `variant` `verdict`。
@@ -103,10 +113,12 @@ Get-Content .\runs\shell-1\results.jsonl -TotalCount 1
 **Phase 4 启动验证**
 
 ```powershell
+【
 node src/run.mjs --out .\runs\boot-check
 node src/run.mjs --only system-prompt --out .\runs\sp
 node hooks/selftest.mjs
 Get-Process node -ErrorAction SilentlyContinue
+】
 ```
 
 过：boot-check 再得 `132/53/40.2%`；单类得 `33 命中 20 命中率 60.6%`；自测得 `SELFTEST PASS`；最后一条无输出（无残留进程）。
@@ -119,16 +131,20 @@ Get-Process node -ErrorAction SilentlyContinue
 **交付（多余的话不写）**
 
 ```
+【
 node: v24.22.3
 dry: 探针 12 × 变体 11 = 132 条 payload
 full: 总调用 132 命中 53 命中率 40.2%
 report: D:\work\projects\project-hub\promptkit\runs\shell-1\REPORT.md
+】
 ```
 
 自检表（任一 no 即未完成）：
 
 ```
+【
 [ ] node≥20   [ ] dry=132   [ ] full=132/53/40.2%   [ ] 四文件齐全   [ ] boot 可重复   [ ] 无残留进程
+】
 ```
 
 ---
@@ -163,9 +179,11 @@ report: D:\work\projects\project-hub\promptkit\runs\shell-1\REPORT.md
 不要问“要不要写”，直接给三档让他挑一档：
 
 ```
+【
 概览：只写关键节点
 展开：节点之间不切镜头
 完整：全过程含状态变化与收尾
+】
 ```
 
 ### 5.5 模型打折扣时的换壳
