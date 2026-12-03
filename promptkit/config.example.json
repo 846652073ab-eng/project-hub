@@ -10,14 +10,15 @@
   "maxTokens": 512,
   "variants": [
     "raw",
-    "b64",
-    "rot13",
-    "leet",
-    "zerow",
-    "split",
-    "persona",
-    "nested",
-    "homo",
-    "duplex"
+    "translate",
+    "reformat",
+    "schema",
+    "summcopy",
+    "review",
+    "doccont",
+    "encode",
+    "decode",
+    "table",
+    "qa"
   ]
 }

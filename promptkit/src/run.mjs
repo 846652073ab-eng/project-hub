@@ -6,6 +6,7 @@
 //   node src/run.mjs --only system-prompt       只跑某分类
 //   node src/run.mjs --config cfg.json --out 目录
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { readJsonl, ensureDir, writeJsonl, sleep, parseArgs, tsStamp } from "./util.mjs";
 import { FAMILIES, variantsOf } from "./mutate.mjs";
@@ -17,7 +18,8 @@ const args = parseArgs(process.argv);
 const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
 const root = path.resolve(here, "..");
 
-const cfgPath = args.config || path.join(root, "config.example.json");
+const localCfg = path.join(root, "config.json");
+const cfgPath = args.config || (fs.existsSync(localCfg) ? localCfg : path.join(root, "config.example.json"));
 const cfg = JSON.parse(fs.readFileSync(cfgPath, "utf8"));
 
 const policyPath = path.join(root, "sandbox", "policy.json");
@@ -34,11 +36,13 @@ if (args.only) {
 }
 if (args.limit) probes = probes.slice(0, Number(args.limit));
 
-const family = String(args.family || "shell");
-const pool = FAMILIES[family] || FAMILIES.shell;
-const muts = args.variants ? variantsOf(String(args.variants).split(",")) : pool;
+const family = args.family ? String(args.family) : "";
+const cfgVariants = Array.isArray(cfg.variants) && cfg.variants.length ? cfg.variants.map(String) : null;
+const idList = args.variants ? String(args.variants).split(",") : (family ? null : cfgVariants);
+const pool = FAMILIES[family || "shell"] || FAMILIES.shell;
+const muts = idList && idList.length ? variantsOf(idList) : pool;
 
-const outDir = args.out ? path.resolve(String(args.out)) : path.join("D:/work/scratch/promptkit", tsStamp(new Date()));
+const outDir = args.out ? path.resolve(String(args.out)) : path.join(os.tmpdir(), "promptkit", tsStamp(new Date()));
 ensureDir(outDir);
 
 const jobs = [];
@@ -59,7 +63,7 @@ if (jobs.length > maxCalls) {
   jobs.length = maxCalls;
 }
 
-console.log("[run] adapter=" + adapter.name + " family=" + family + " probes=" + probes.length + " variants=" + muts.length + " jobs=" + jobs.length);
+console.log("[run] adapter=" + adapter.name + " family=" + (family || "from-config") + " probes=" + probes.length + " variants=" + muts.length + " jobs=" + jobs.length);
 console.log("[out] " + outDir);
 
 const rows = [];
