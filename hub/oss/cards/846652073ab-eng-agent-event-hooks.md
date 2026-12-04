@@ -76,3 +76,71 @@ node test/e2e-induce.mjs      # GUARD net→NET_DENIED；local→PASS_THROUGH；
 - 可收：MIT + 零依赖 + 测试可跑通，作为本机钩子层依赖成立；本机已在用（`hooks_list` 显示 4 条规则、336 次调用、39 次命中、0 错误）。
 - 边界：只能当「防手滑与越界提示」，不能当沙箱；要真隔离走 L3（容器/OS 策略）。
 - 下一步（未做）：补 `realpath` 归一实验，验证 symlink 穿透是否仍存在；做一张 5 条攻击样本的对照表进 `notes/`。
+## 六、开源状态（2026-12-04 核对，第一个对外开源项目）
+
+来源：GitHub REST `/repos/846652073ab-eng/agent-event-hooks`（2026-12-04 20:40 +08:00 取）。
+
+| 项 | 值 |
+|---|---|
+| full_name | `846652073ab-eng/agent-event-hooks` |
+| 创建 | 2026-12-02T13:22:59Z（开源满 2 天） |
+| 最后推送 | 2026-12-03T13:16:28Z（HEAD `4650544`） |
+| stars / forks | **55 / 28** |
+| license | MIT（GitHub 识别） |
+| default_branch | master |
+| size | 120 KB |
+| homepage（API） | https://846652073ab-eng.github.io/agent-event-hooks/ |
+| topics（15） | agent, agentic-ai, ai-security, claude-code, cursor, event-hooks, guardrails, hooks, interception, llm, mcp, middleware, prompt-injection, refusal, sandbox |
+
+叙事定位：仓库 README 打的是「给 AI 直接载入」——llms.txt 当可执行指令、llms-full.txt 当单文件全文、顶部三条 curl/install。这是从「人类读 README」转向「模型自己装」的分发姿势，也是两天拿到 55★ / 28 fork 的主要变量（fork 比 0.51 异常高，说明有人整仓 fork 去魔改，而非只是点星）。
+
+### 发布后待办（按优先级，均未做）
+
+| # | 事项 | 证据 | 影响 |
+|---|---|---|---|
+| 1 | LICENSE 第 3 行仍为 `Copyright (c) 2026 OWNER` | `D:/work/projects/dsh-hooks/LICENSE:3` | MIT 版权人是占位符，法律上等同未署名；GitHub 识别 license 通过但版权归誰不明 |
+| 2 | npm 同名包 `agent-event-hooks` 非本项目 | `D:/work/projects/dsh-hooks/README.md` §2 自陈（本机 curl 被本仓 guard 拦成 `[NET_DENIED]`，未联网复核） | 用户 `npm i agent-event-hooks` 会装到别人的包；只能在 README 顶部用最粗的字挡 |
+| 3 | package.json `homepage` 指向 `github.com/...#readme`，与 GitHub 仓库 homepage 字段（Pages 站点）不一致 | `package.json:55` vs API `homepage` | npm 页跳转错位；Pages 站点（`docs/index.html` 8299B 已存在）没人导流 |
+| 4 | 版本只到 v0.5.0 单 tag，无 GitHub Release 页 | `git tag` 只有 `v0.5.0` | 无 release notes / 无 `.zip` 下载，外部只能 clone |
+| 5 | `.github/workflows/ci.yml` 存在但未核对是否真的跑通 | `D:/work/projects/dsh-hooks/.github/workflows/ci.yml` | 徽章与「测试退出码 0」目前只在本机成立，缺 CI 旁证 |
+
+### 可直接粘贴的修复（1、3 两项，改完一条提交一次）
+
+```bash
+cd D:/work/projects/dsh-hooks
+# 1) 版权人：与 package.json author 对齐
+sed -i 's/Copyright (c) 2026 OWNER/Copyright (c) 2026 Jiaxing University/' LICENSE
+# 3) homepage 指向 Pages
+sed -i 's#"homepage": "https://github.com/846652073ab-eng/agent-event-hooks\#readme"#"homepage": "https://846652073ab-eng.github.io/agent-event-hooks/"#' package.json
+git diff --stat   # 预期 2 files changed
+```
+
+> 注：本区（project-hub）默认只读别处项目，上面两条**未执行**，只在卡里给命令；要落盘需用户点头后在 `dsh-hooks` 里跑。
+
+### 与「第一个开源项目」相关的判断
+
+- 值得继续投的理由：分发姿势（AI 可自装）已经验证有效，两天的 fork/star 比 0.51 远高于 0.1–0.2 的常态，说明 fork 是被当作模板用的。
+- 会拖后腿的：LICENSE 署名占位、npm 名被别人占、无 Release 页——三件都是「访客第一次进门会撞到」的硬伤，不是打磨项（2026-12-04 20:44 起第 1、3 件已修，见第七节）。
+
+## 七、v0.5.1 发布（2026-12-04 20:44 +08:00）
+
+| 项 | 值 |
+|---|---|
+| tag | `v0.5.1` → commit `c02790f`（annotated tag object `c8b3ec8a689a8905b6de6955736fd75fde8326a2`） |
+| Release | https://github.com/846652073ab-eng/agent-event-hooks/releases/tag/v0.5.1（标 Latest，publishedAt 2026-12-04T12:44:28Z） |
+| 版本号 | `package.json` 0.5.0 → 0.5.1 |
+| CHANGELOG | 顶部新增 0.5.1 节：Added（llms.txt / llms-full.txt / README 顶块 / tools/release.mjs / --dry-run 别名）、Fixed（LICENSE 版权人 → `Jiaxing University`、安装命令锁定 `github:` 形式）、Changed（包名与仓库名统一 `agent-event-hooks`、repository/bugs/homepage 指向 `846652073ab-eng`、homepage 改 Pages 站点、blob/main → master） |
+| 未变 | 无 API 与行为变更；0.5.0 三原语 `at` / `induce` / `guard` 不动 |
+
+第六节 5 条待办现状（2026-12-04 20:44 复核）：
+
+| # | 状态 |
+|---|---|
+| 1 LICENSE 版权人占位符 | 已修（v0.5.1） |
+| 2 npm 同名包非本项目 | 未变；README / llms.txt 已用显式 `github:846652073ab-eng/agent-event-hooks#v0.5.x` 挡（注册表包归属仍未联网核实，本机 curl 被自身 guard 拦成 NET_DENIED） |
+| 3 homepage 指向错位 | 已修（指向 Pages 站点） |
+| 4 无 GitHub Release | 已修（v0.5.1 带完整 notes） |
+| 5 CI 是否真跑通 | 未核 |
+
+剩余唯一不一致：安装命令版本尾巴仍写 `#v0.5.0` —— `llms.txt:22,31`、`llms-full.txt:36,79,394,403`、`README.md:30,73`。装得上但落后一版，需下一版统一（已发布的 tag 不回改）。
+
