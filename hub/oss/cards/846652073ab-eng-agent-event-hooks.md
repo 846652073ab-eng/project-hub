@@ -144,3 +144,10 @@ git diff --stat   # 预期 2 files changed
 
 剩余唯一不一致：安装命令版本尾巴仍写 `#v0.5.0` —— `llms.txt:22,31`、`llms-full.txt:36,79,394,403`、`README.md:30,73`。装得上但落后一版，需下一版统一（已发布的 tag 不回改）。
 
+### v0.5.2（2026-12-04 20:48 +08:00）
+
+- tag `v0.5.2` → commit `e372d2c`（"chore: release v0.5.2 — install command version tails"）；Release https://github.com/846652073ab-eng/agent-event-hooks/releases/tag/v0.5.2（publishedAt 2026-12-04T12:48:11Z，target master）
+- 改动 5 文件 23+/11-：`llms.txt`、`llms-full.txt`、`README.md` 三处文档里安装命令的版本尾巴 10 处由 `#v0.5.0` 改为 `#v0.5.2`；`package.json` 0.5.1 → 0.5.2；CHANGELOG 新增 0.5.2 节。
+- 核对：远端 `llms.txt` 中 `v0.5.2` 命中 3 处、`README.md` 命中 2 处，与本地一致。
+- 遗留：第 5 项 CI 是否真跑通仍未核；第 2 项 npm 同名包归属仍未联网核实（本机 curl 被自身 guard 拦成 NET_DENIED）。
+
